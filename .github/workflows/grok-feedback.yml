@@ -1,0 +1,50 @@
+name: Grok feedback proposals
+
+on:
+  issues:
+    types: [opened, reopened, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grok-feedback-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  proposal:
+    if: vars.GROK_FEEDBACK_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Review issue with Grok
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}
+        run: |
+          branch="grok/issue-${ISSUE_NUMBER}"
+          if [ -n "$(git ls-remote --heads origin "refs/heads/$branch")" ]; then
+            echo "A proposal branch already exists."
+            exit 0
+          fi
+          python3 -B tools/test_grok_feedback.py
+          python3 -B tools/grok_feedback.py
+          git diff --check
+          if git diff --quiet; then exit 0; fi
+          test "$(git diff --name-only)" = peakguard_diy/DOCS.md
+          python3 -B tests/check.py
+          git switch -c "$branch"
+          git add -- peakguard_diy/DOCS.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Suggest a documentation clarification for issue #${ISSUE_NUMBER}"
+          git push origin "$branch"
+          gh pr create --draft --head "$branch" \
+            --title "Grok proposal for issue #${ISSUE_NUMBER}" \
+            --body "Draft documentation clarification for issue #${ISSUE_NUMBER}. The software tests passed. Human review is required before merge."
