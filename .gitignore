@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+options.json
+*.sqlite*
+.DS_Store
+
+*.log
+*.db*
+*.local
+*.csv
+*.zip
+*.tar*
+secrets.yaml
+.storage/
+.env.*

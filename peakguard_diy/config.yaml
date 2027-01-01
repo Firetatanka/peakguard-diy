@@ -1,0 +1,39 @@
+name: PeakGuard DIY
+version: "0.4.0"
+slug: peakguard_diy
+description: Lokale Viertelstundenprognose mit Shelly oder HA-Leistungssensor, Sprachausgabe und Push
+arch: [amd64, aarch64]
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:chart-bell-curve
+options:
+  source: demo
+  silent: true
+  limit_kw: 8.0
+  delay_seconds: 30
+  repeat_seconds: 0
+  max_age_seconds: 60
+  quiet_start: "22:00"
+  quiet_end: "07:00"
+schema:
+  source: list(demo|shelly|homeassistant)
+  silent: bool
+  shelly_ip: str?
+  power_sensor: str?
+  limit_kw: float(1,30)
+  delay_seconds: int(0,300)
+  repeat_seconds: int(0,3600)
+  max_age_seconds: int(5,300)
+  mobile: str?
+  tts: str?
+  player: str?
+  quiet_start: str
+  quiet_end: str
+  reference_meter: str?
+  reference_interval: str?
+  reference_month: str?
+  reference_warning: str?

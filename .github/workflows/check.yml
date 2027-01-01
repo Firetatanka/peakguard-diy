@@ -1,0 +1,20 @@
+name: PeakGuard DIY
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B tests/check.py
+      - run: docker build -t peakguard-diy ./peakguard_diy
+      - name: Demo und Ingress prüfen
+        run: |
+          mkdir -p "$RUNNER_TEMP/pg"
+          echo '{"source":"demo","limit_kw":8,"delay_seconds":30,"repeat_seconds":0,"max_age_seconds":60,"quiet_start":"22:00","quiet_end":"07:00"}' > "$RUNNER_TEMP/pg/options.json"
+          docker run -d --name pg -v "$RUNNER_TEMP/pg:/data" peakguard-diy
+          docker exec pg python3 -c 'import http.client,time; time.sleep(2); c=http.client.HTTPConnection("127.0.0.1",8099,timeout=5); c.request("GET","/"); assert c.getresponse().status==403'
+          docker rm -f pg

@@ -1,0 +1,282 @@
+<!doctype html><html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>PeakGuard · Netzkostenrechner</title><style>:root{--ink:#112f32;--muted:#4b6568;--green:#00675b;--mint:#b6f7ce;--line:#d6e3df;--paper:#f2f6f3;--warn:#994200}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--green);text-underline-offset:3px}main,.shell{width:min(1160px,94%);margin:auto}header{background:#102f32;color:#fff}.shell,.split,.brand,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.shell,.split{justify-content:space-between}.shell{min-height:70px;padding:13px 0}.brand{font-weight:750;font-size:22px;letter-spacing:-.7px}.brand svg{width:39px;height:39px}header span{font-size:13px;color:#c7e9de}header a{color:white}main{padding:30px 0 56px}.tag{display:inline-flex;font-weight:650;font-size:12px;line-height:1.55;border-radius:20px;align-items:center;gap:6px;color:#076053;background:#d7f0e2;padding:4px 11px}.tag.amber{background:#ffedc8;color:#784000}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.047em;line-height:1.08}h2{font-size:22px;letter-spacing:-.6px;line-height:1.22}h3{font-size:17px;line-height:1.25}small,.hint,footer{font-size:13px;line-height:1.5;color:var(--muted)}small{display:block}.lead{max-width:71ch;color:var(--muted);font-size:17px}.kicker{color:var(--green);font-size:12px;font-weight:750;letter-spacing:1.45px;text-transform:uppercase;margin-bottom:10px}button,.btn,input,select,textarea{font:inherit;border:1px solid #afc7c1;border-radius:9px;color:var(--ink);padding:10px 12px;background:white}button,.btn{font-weight:630;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.3;font-size:14px;min-height:41px;gap:8px}.primary,button.active,.btn.primary{background:var(--green);color:white;border-color:transparent}.btn:hover,button:hover{box-shadow:0 0 0 2px #38a39477}button:disabled{opacity:.5;pointer-events:none}input:not([type=checkbox]),select,textarea{width:100%;min-width:0}input[type=range]{accent-color:var(--green);padding:0;border:none}label{font-weight:600;display:block;font-size:14px}label input,label select{display:block;margin:6px 0}label small{font-weight:400}.grid2,.grid3,.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:minmax(240px, .75fr) minmax(0,1.8fr);align-items:start;gap:20px}.card{padding:23px;border:1px solid var(--line);border-radius:17px;background:white;min-width:0}.card>:last-child{margin-bottom:0}.dark{background:#103638;color:white;border:0}.dark a,.dark small,.dark .hint,.dark .kicker{color:#c3e3da}.dark .primary{background:var(--mint);color:#103b33}.big{font-size:clamp(29px,4vw,46px);font-weight:690;letter-spacing:-1.6px;line-height:1.2;margin:5px 0 7px}.dark .big{color:var(--mint)}.top{margin-top:18px}.stack>*+*{margin-top:15px}.line{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.note,.error{background:#edf7ef;padding:13px 16px;border-radius:10px;font-size:14px}.error{background:#fff0d6;color:#783312}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;white-space:nowrap;padding:10px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:1px}summary{cursor:pointer;font-weight:650;line-height:1.4}details[open] summary{margin-bottom:12px}ul,ol{padding-left:20px}li{margin:6px 0}code{overflow-wrap:anywhere;font-size:.95em}footer{margin-top:24px}[hidden]{display:none!important}input[type=checkbox]{display:inline-block;margin:0 6px 0 0;accent-color:var(--green);vertical-align:middle}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d99022;outline-offset:3px}
+@media(max-width:820px){.layout,.grid3{grid-template-columns:minmax(0,1fr)}.card{padding:18px}.shell{min-height:56px}.shell span{font-size:12px}.brand{font-size:19px;gap:8px}.brand svg{width:32px;height:32px}main{padding-top:21px}}
+@media(max-width:550px){.grid2{grid-template-columns:minmax(0,1fr)}main,.shell{width:92%}.controls{gap:7px}.card{padding:16px}.shell{gap:6px}h2{font-size:20px}}
+@media print{body{background:white;font-size:10pt}header,button,.btn,.no-print,summary{display:none!important}main{width:100%;padding:0}.layout{display:block}.card{border:0;padding:7px 0;break-inside:avoid}.dark,.dark .big,.dark .hint,.dark .kicker,.dark small{background:white;color:#123}.big{font-size:24pt}h1{font-size:21pt}h2{font-size:14pt}.top,.line{margin-top:6px;padding-top:5px}td,th{font-size:9pt;padding:4px}.table{overflow:visible}.grid3{grid-template-columns:1fr 1fr 1fr}footer,small{font-size:9pt}details:not([open]){display:none}}
+.dark a.btn:not(.primary){color:#103b33;background:#f5fcf8}
+@media(max-width:980px){.banner svg.band{display:none}}@media(min-width:981px) and (max-width:1130px){.banner>div{max-width:56%}}
+</style></head><body><header><div class="shell"><div class="brand"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="PeakGuard" role="img"><rect width="48" height="48" rx="14" fill="#b6f7ce"/><path stroke="#113638" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M7 29h7l7-17 6 24 6-14h8"/><path stroke="#087667" stroke-width="3" stroke-linecap="round" d="M31 12h9"/></svg>
+PeakGuard</div><span>Smartes Wohnen &nbsp; </span></div></header><style>
+#plot{display:flex;align-items:end;gap:7px;min-height:173px;overflow-x:auto;padding:6px 3px 4px}#plot button{border:0;display:grid;grid-template-rows:24px 123px 23px;flex:1;min-width:36px;font-size:12px;padding:3px 2px;background:#f6faf8;gap:2px;color:var(--ink)}#plot button.sel{background:#dff5e7;outline:1px solid #22826e}#plot .pair{display:flex;gap:2px;height:123px;align-items:flex-end;justify-content:center}#plot i{background:#6f9295;width:13px;border-radius:4px 4px 0 0}#plot i+i{background:#058064}
+#plot .partial i{background:#ca9850}.key{display:inline-block;width:10px;height:10px;background:#6f9295;border-radius:3px;margin:0 4px 0 9px}.key.new{background:#058064}.summary{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;align-items:center}.summary .amount{font-size:21px;font-weight:650}#profile{display:block;width:100%;height:104px}#mapping{border:2px solid #00816a}.money{color:var(--green);font-weight:680}
+@media(max-width:550px){.summary{grid-template-columns:1fr}.summary>div+div{display:flex;gap:16px;justify-content:space-between}#plot{gap:2px}#plot button{min-width:32px}.big{font-size:38px}}
+@media print{.layout>aside,#plot,#day,footer,.noprint{display:none!important}#result{break-inside:avoid}#report{break-inside:auto}}
+</style>
+<main><button class="no-print" onclick="history.back()">← Zurück</button><br><br><div class="split"><div><div class="kicker">Wien · Netzebene 7</div><h1>Was bringt eine niedrigere Stromspitze?</h1></div></div>
+<p class="lead">Vergleiche den höchsten Viertelstundenschnitt jedes Monats mit deinem Ziel. Der Rechner zeigt, wie sich das auf den Leistungspreis auswirken könnte.</p>
+<div class="controls no-print"><button id="pick" class="primary">↑ &nbsp; Viertelstunden-CSV öffnen</button><input id="file" type="file" accept=".csv,.txt,.tsv" hidden><button id="reset">Beispiel 8 auf 4 kW</button><button id="sample">Muster-CSV laden</button><span class="hint">Privat · Auswertung nur in diesem Browser</span></div>
+<div class="error top" id="err" role="alert" hidden></div>
+<div class="card top no-print" id="mapping" hidden><h2>Welche Spalten enthalten den Netzbezug?</h2>
+<p id="sourceInfo"></p><div class="grid3"><label>Datum oder Zeitstempel<select id="date"></select></label><label>Separate Uhrzeit<select id="time"></select></label><label>Netzbezug<select id="value"></select></label><label>Einheit je Intervall<select id="unit"><option>kWh</option><option>kW</option><option>Wh</option><option>W</option></select></label><label>Zeitstempel<select id="pos"><option value="0">Intervallbeginn</option><option value="1">Intervallende</option></select></label><label>Trennzeichen<select id="sep"><option value="">Automatisch</option><option value=";">Semikolon</option><option value=",">Komma</option><option value="tab">Tabulator</option></select></label></div>
+<p id="preview" class="note top"></p><p class="hint">Nur ein Zählpunkt und ein Wert je 15 Minuten. Positive Bezugswerte verwenden. Bei kWh multipliziert der Rechner mit vier. Keine Tageswerte, Zählerstände oder Einspeisung wählen.</p>
+<div class="controls"><button id="apply" class="primary">Werte auswerten</button><button id="cancel">Abbrechen</button></div></div>
+<div id="all" class="layout top"><aside class="card stack"><div class="split"><h2 style="margin:0">Dein Szenario</h2><span class="tag" id="mode"></span></div>
+<div><label for="goal" class="split">Ziel je Viertelstunde <b id="g"></b></label><input id="goal" type="range" min="1" max="30" step="0.5" value="4"><small>Gewünschter maximaler Durchschnitt in kW.</small></div>
+<div><label for="flex" class="split">Verschiebbar <b id="f"></b></label><input id="flex" type="range" min="0" max="20" step="0.5" value="4"><small>Wie viel Leistung kannst du pro Viertelstunde höchstens verlagern?</small></div>
+<div class="line"><h3>Leistungspreis</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Bis 10 kW<input id="low" inputmode="decimal" value="2,46"></label><label>Anteil darüber<input id="high" inputmode="decimal" value="3,69"></label></div><small>Netto je kW und Monat in Euro. Beispiel aus dem Entwurf für 2027. Der Wiener Tarif für 2028 ist offen.</small></div>
+<details class="line"><summary>So erhältst du deine CSV</summary><p class="hint">Im Smart-Meter-Webportal der Wiener Netze unter Verbrauchsdaten den Datenexport öffnen. Einen Zählpunkt, Bezug und Viertelstundenwerte auswählen. Am besten zwölf abgeschlossene Monate exportieren. Die örtliche Auswertung braucht keinen Zugang zum Portal.</p><a href="https://www.wienernetze.at/o/document/smartmeter_b2c-handbuch_final-1#page=25" target="_blank" rel="noopener">Anleitung der Wiener Netze ↗</a></details>
+</aside>
+<div class="stack"><section class="card dark summary" id="result"><div><div class="kicker" id="scope"></div><div class="big" id="saved" aria-live="polite"></div><div id="subtitle"></div><small id="range"></small></div><div><div><small>Ohne Verschiebung</small><div class="amount" id="before"></div></div><div><small>Mit Verschiebung</small><div class="amount" id="next"></div></div></div></section>
+<section class="card"><div class="split"><h2>Monatsspitzen in kW</h2><span class="hint"><i class="key"></i>Ausgangswert <i class="key new"></i>Szenario</span></div><div id="plot"></div>
+<div class="split top"><div id="selected"></div><label class="no-print">Monat für Detailbericht<select id="month"></select></label></div>
+<div id="day" class="line"><small id="daylabel"></small><svg id="profile" viewBox="0 0 720 112" preserveAspectRatio="none" role="img" aria-label="Leistungsverlauf am Tag der höchsten Viertelstunde"></svg><div class="split hint"><span>00 Uhr</span><span>12 Uhr</span><span>24 Uhr</span></div></div>
+</section></div></div>
+<div id="modelError" role="alert" class="error top" hidden></div>
+<div id="more"><section id="report" class="card top"><div class="split"><h2>Dein Monatsbericht</h2><div class="controls"><button id="save">Ergebnis als CSV</button><button id="print">Drucken / PDF</button></div></div><p id="coverage" class="hint"></p><p id="modeltext"></p>
+<div class="table"><table><thead><tr><th>Monat</th><th>Werte / Soll</th><th>Bezug kWh</th><th>Spitze kW</th><th>Zielwert¹ kW</th><th>Über Ziel²</th><th>Verlagert kWh</th><th>Potenzial</th></tr></thead><tbody id="lines"></tbody></table></div><small class="top">¹ Modellierte Monatsspitze nach Verlagerung. ² Anzahl der Viertelstunden oberhalb deines eingestellten Ziels. Bei Lücken siehst du nur die beobachteten Werte. Geldbeträge inklusive 20 % USt.</small></section>
+<section class="grid2 top"><div class="card"><h2>Welches Paket passt?</h2><label class="no-print">Mein Zuhause<select id="choice"><option value="0">Warnung ohne Smart-Home-Zentrale</option><option value="1">Home Assistant OS ist vorhanden</option><option value="2">Ich möchte mit Home Assistant starten</option></select></label>
+<p id="offer" class="top"></p><p id="pay"></p><small>Planpreise inklusive Wiener Standardmontage und Anfahrt. Mietgeräte bleiben Eigentum von Smartes Wohnen. Beim Kauf sind laufende Kosten und Finanzierung in der einfachen Amortisationsrechnung unberücksichtigt.</small></div>
+<div class="card"><h2>Stromtarif separat prüfen</h2><p>PeakGuard hilft dir, gleichzeitigen Netzbezug zu erkennen. Für den Tarif deines Strom- oder Gasanbieters empfehlen wir Energy Hero.</p><p>Mit <b>SWP</b> erhältst du laut Partnerseite 30 % Rabatt auf die Servicepauschale im ersten Jahr.</p><a class="btn primary" target="_blank" rel="noopener sponsored" href="https://www.smarteswohnen.at/energiekosten-optimieren/">Zum Tarifvergleich ↗</a><small class="top">Werbung · Smartes Wohnen Peychal erhält für die Vermittlung eine Provision. Der Rabatt ist im Rechenergebnis nicht enthalten.</small></div></section></div>
+<details class="card top"><summary>Wie wird gerechnet? Welche Grenzen hat das Modell?</summary>
+<p>Für Wien ist der Leistungspreis auf Netzebene 7 ab 1. Jänner 2028 vorgesehen. Hier vergleichen wir zwei Lastprofile im selben beispielhaften Tarif. Das ist keine Berechnung der gesamten Netzrechnung und kein Vergleich der Jahre 2027 und 2028.</p>
+<p>Für jeden vollständigen Monat wird die höchste gemessene Viertelstundenleistung ermittelt. Die neue Spitze ist mindestens so hoch wie der höchste Tagesdurchschnitt und die ursprüngliche Spitze abzüglich der verschiebbaren kW. Das Modell senkt sie höchstens bis zum Ziel und erhöht sie nie. Es unterstellt, dass sich die Energie oberhalb dieser Grenze innerhalb desselben Tages vollständig auf freie Zeitfenster verteilen lässt. Das ist eine optimistische Obergrenze. Einzelne Geräte, tatsächliche Laufzeiten und Ladefristen kennt der Rechner nicht.</p>
+<p>Mindestansatz 2 kW für reguläre Anschlüsse. Die zweite Preisstufe greift nur für den Anteil über 10 kW. Nicht für Kleinstanschlüsse oder Sondertarife. Ohne weitere Abgaben, Arbeitspreise, Förderungen und Änderungen von Energiepreisen. Ortszeit Wien nach aktueller EU-Sommerzeitregel. Bei der Zeitumstellung bitte UTC-Versatz nutzen. Der Jahresvergleich verwendet nur die letzten zwölf Monate, wenn alle zwölf vollständig sind.</p>
+<a target="_blank" rel="noopener" href="https://www.wienernetze.at/de/netzentgelte-neu-2028">Wiener Netze</a> · <a target="_blank" rel="noopener" href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283230/NOR40283230.pdf">§ 6 SNE-G-V</a> · <a target="_blank" rel="noopener" href="https://www.e-control.at/documents/d/guest/snt-v-2027-begutachtungsentwurf-pdf#page=5">Preisannahmen im E-Control-Entwurf, Seite 5</a>
+</details><footer>PeakGuard · Smartes Wohnen Peychal · Simulation mit unverbindlichen Preisen. Keine garantierte Ersparnis. Dateien bleiben im Arbeitsspeicher bis zum Zurücksetzen oder Schließen.</footer></main>
+<script>/* PeakGuard · lokales Modell, feste österreichische Viertelstunden.
+   Zeiten ohne UTC-Offset beziehen sich auf Wien. EU-Sommerzeit ab 1996. */
+const PG = (() => {
+const Q=900000, H=3600000, two=n=>String(n).padStart(2,'0');
+function rule(y,m) {const last=new Date(Date.UTC(y,m,0));return Date.UTC(y,m-1,last.getUTCDate()-last.getUTCDay(),1)}
+const offsets=new Map();
+function offset(t){let y=new Date(t).getUTCFullYear();if(!offsets.has(y))offsets.set(y,[rule(y,3),rule(y,10)]);
+ const [a,b]=offsets.get(y);return t>=a&&t<b?2:1}
+function local(t){return new Date(t+offset(t)*H).toISOString().slice(0,16).replace('T',' ')}
+function mid(y,m){const u=Date.UTC(y,m-1,1); return u-offset(u)*H}
+function range(k){let [y,m]=k.split('-').map(Number);return [mid(y,m),mid(y,m+1)]}
+function parseDate(text){
+ const a=text.trim().match(/^(?:(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})|(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4}))[T,\s]+(\d{1,2}):(\d{2})(?::00(?:[.,]0+)?)?\s*(Z|[+-]\d\d:?\d\d|MESZ|MEZ)?$/i);
+ if(!a)throw Error('Datum mit Uhrzeit fehlt oder ist unlesbar.');
+ const y=+(a[1]||a[6]),m=+(a[2]||a[5]),d=+(a[3]||a[4]),h=+a[7],min=+a[8],zone=a[9]?.toUpperCase();
+ if(y<1996||y>2099||m<1||m>12||d<1||d>new Date(Date.UTC(y,m,0)).getUTCDate()||h>24||min>=60||min%15||h===24&&min)throw Error('Ungültiges Datum oder keine Viertelstunde.');
+ const t=Date.UTC(y,m-1,d,h,min);
+ if(zone){
+ const z=zone.replace(':',''),off=({Z:0,MEZ:60,MESZ:120})[z]??((z[0]==='-'?-1:1)*(Number(z.slice(1,3))*60+Number(z.slice(3))));
+ if(Math.abs(off)>840||Number(z.slice(3))>59||!isFinite(off))throw Error('Ungültige Zeitzone.');
+ return [t-off*60000];
+ }
+ const times=[t-2*H,t-H].filter(u=>u+offset(u)*H===t);
+ if(!times.length)throw Error('Diese Ortszeit existiert in Wien nicht. Bitte UTC-Versatz prüfen.');
+ return times;
+}
+function split(s,sep){
+ let row=[],buf='',quoted=false;
+ for(let i=0;i<s.length;i++){
+  const c=s[i];
+  if(c==='"'){if(quoted&&s[i+1]==='"'){buf+='"';i++}else quoted=!quoted}
+  else if(c===sep&&!quoted){row.push(buf.trim());buf=''}
+  else buf+=c
+ }
+ if(quoted)throw Error('Offene Anführungszeichen in der CSV.');
+ row.push(buf.trim());return row;
+}
+function table(raw,forced=''){
+ const lines=raw.replace(/^\uFEFF/,'').split(/\r\n|\r|\n/);
+ if(lines.length>205000)throw Error('Bitte maximal fünf Jahre pro Datei verwenden.');
+ let best;
+ for(const sep of (forced?[forced]:[';','\t',',','|'])){
+  for(let i=0;i<Math.min(lines.length,60);i++){
+   const line=lines[i];if(!line.includes(sep))continue;
+   const cols=split(line,sep);
+   if(cols.length<2||cols.length>80)continue;
+   const at=cols.findIndex(c=>/\b(?:19|20)\d\d[-./]\d{1,2}[-./]\d{1,2}|\b\d{1,2}[.\/-]\d{1,2}[.\/-](?:19|20)\d\d/.test(c));
+   if(at<0)continue;
+   const prev=lines.slice(0,i).reverse().find(x=>x.trim()&&x.includes(sep)), header=prev?split(prev,sep):[];
+   const head=header.length===cols.length?header:cols.map((_,j)=>'Spalte '+(j+1));
+   const score=(header.length===cols.length?5:0)+(sep===';'||sep==='\t'?3:0)+(/\d:\d\d/.test(line)?1:0);
+   if(!best||score>best.score)best={score,sep,head,i,at,cols};break;
+  }
+ }
+ if(!best)throw Error('Keine Datenzeile mit Datum gefunden. Bitte den Export als CSV mit Viertelstundenwerten verwenden.');
+ const {head,cols,at,i,sep}=best;
+ let time=cols[at].includes(':')?-1:cols.findIndex((c,j)=>j!==at&&/^\d{1,2}:\d{2}/.test(c));
+ let value=head.findIndex(c=>/verbrauch|bezug|wirkenergie|wirkleistung|messwert|kwh|\bkw\b/i.test(c)&&!/einspeis|status|qualität/i.test(c));
+ if(value<0)value=cols.findIndex((c,j)=>j!==at&&j!==time&&/^[+\-]?\d+([.,]\d+)?$/.test(c));
+ const rows=[];
+ for(let j=i;j<lines.length;j++){
+  if(!lines[j].trim())continue;
+  const r=split(lines[j],sep);if(!r.some(Boolean))continue;
+  if(r.length!==cols.length)throw Error('Abweichende Spaltenzahl in Zeile '+(j+1)+'. Bitte Kopf- oder Summenzeilen prüfen.');
+  rows.push({r,n:j+1});
+ }
+ return {head,rows,sep,date:at,time,value,unit:/kwh/i.test(head[value])?'kWh':/\bkw\b/i.test(head[value])?'kW':/\bwh\b/i.test(head[value])?'Wh':/\bw\b/i.test(head[value])?'W':'kWh',end:/bis|ende/i.test(head[at])};
+}
+function load(tab,{date,time,value,unit,end}){
+ if([date,value].includes(-1)||value===date||time>=0&&[date,value].includes(time))throw Error('Bitte unterschiedliche Spalten für Datum, Uhrzeit und Bezug wählen.');
+ if(/einspeis|rücklief|zaehlerstand|zählerstand/i.test(tab.head[value]))throw Error('Bitte Viertelstundenbezug wählen, keine Einspeisung oder Zählerstände.');
+ const factor={kWh:4,kW:1,Wh:.004,W:.001}[unit];if(!factor)throw Error('Einheit prüfen.');
+ const id=tab.head.findIndex(x=>/zählpunkt|zaehlpunkt|metering.?point/i.test(x));
+ const used=new Map();let missing=0,ambiguous=0,prev;
+ for(const {r,n} of tab.rows){
+  if(id>=0&&r[id]!==tab.rows[0].r[id])throw Error('Mehrere Zählpunkte. Bitte nur einen Zählpunkt je Datei wählen.');
+  try{
+   const times=parseDate(r[date]+(time<0?'':' '+r[time]));
+   if(times.length>1)ambiguous++;
+   const t=times.map(x=>x-(end?Q:0)).find(x=>!used.has(x));
+   if(t===undefined)throw Error('Zeit doppelt vorhanden. Spalten und Zählpunkt prüfen.');
+   if(times.length>1&&prev!=null&&t<prev)throw Error('Doppelte Herbststunde bitte chronologisch oder mit UTC-Versatz liefern.');
+   prev=t;
+   const raw=r[value].replace(/\s/g,'');
+   if(/^(?:-|n\/a|null)?$/i.test(raw)){missing++;used.set(t,null);continue}
+   if(!/^\+?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(raw))throw Error('Bitte nur positive Bezugswerte oder null verwenden.');
+   const v=Math.round(Number(raw.replace(',','.'))*factor*1e8)/1e8;
+   if(!Number.isFinite(v)||v>250)throw Error('Wert über 250 kW. Bezug, Einheit und Intervall prüfen.');
+   used.set(t,v);
+  }catch(e){throw Error('Zeile '+n+' · '+e.message)}
+ }
+ const points=[...used].filter(p=>p[1]!==null).sort((a,b)=>a[0]-b[0]);
+ if(!points.length)throw Error('Keine gültigen Bezugswerte.');
+ if(points.length>=4&&!points.some(([t],i)=>i&&t-points[i-1][0]===Q))throw Error('Kein 15-Minuten-Raster erkannt. Tages- und Stundenwerte sind ungeeignet.');
+ if(points.at(-1)[0]-points[0][0]>6*366*24*H)throw Error('Bitte kürzeren Zeitraum wählen.');
+ return {months:group(points),missing,ambiguous,count:points.length};
+}
+function group(points){
+ const first=local(points[0][0]).slice(0,7),last=local(points.at(-1)[0]).slice(0,7);
+ const map=new Map();
+ for(let t=range(first)[0];t<range(last)[1];){
+  const k=local(t).slice(0,7),[,until]=range(k);map.set(k,{key:k,expected:(until-t)/Q,rows:[],peak:0,energy:0,when:null});t=until
+ }
+ for(const [t,p] of points){
+  const stamp=local(t),o=map.get(stamp.slice(0,7));
+  o.rows.push([stamp,p,t]);o.energy+=p/4;if(p>o.peak||o.when===null){o.when=stamp;o.peak=p}
+ }
+ return [...map.values()];
+}
+function cost(kw,l,h){const x=Math.max(2,kw);return (Math.min(10,x)*l+Math.max(0,x-10)*h)*1.2}
+function model(data,{goal,flex,low,high}){
+ if(![goal,flex,low,high].every(n=>Number.isFinite(n)&&n>=0)||goal<1||goal>30||flex>30||low>100||high>100)throw Error('Grenzen und Preisangaben prüfen.');
+ const list=data.months.map(m=>{
+  const days=new Map();
+  for(const [s,p] of m.rows){const key=s.slice(0,10),d=days.get(key)||[0,0];d[0]+=p;d[1]++;days.set(key,d)}
+  const floor=Math.max(0,...[...days.values()].map(([sum,n])=>sum/n));
+  const ok=m.rows.length===m.expected;
+  const after=Math.min(m.peak,Math.max(goal,m.peak-flex,floor));
+  let hits=0,moved=0;
+  for(const [,p] of m.rows){if(p>goal+1e-8)hits++;moved+=Math.max(0,p-after)/4}
+  const before=cost(m.peak,low,high),next=cost(after,low,high);
+  return {...m,ok,hits,after,moved,before,next,diff:ok?Math.max(0,before-next):null};
+ });
+ const full=list.filter(m=>m.ok),sum=k=>full.reduce((n,m)=>n+m[k],0);
+ const last12=list.slice(-12),year=last12.length===12&&last12.every(m=>m.ok)?last12.reduce((n,m)=>n+m.diff,0):null;
+ return {list,n:full.length,year,diff:sum('diff'),before:sum('before'),next:sum('next'),hits:sum('hits'),moved:sum('moved')};
+}
+function demo(){
+ const points=[];
+ for(let t=mid(2025,1);t<mid(2026,1);t+=Q){
+  const d=new Date(t+offset(t)*H),h=d.getUTCHours()+d.getUTCMinutes()/60,m=d.getUTCMonth()+1,day=d.getUTCDate();
+  const base=.19+.13*Math.cos(m/2)+.55*Math.exp(-((h-7)**2))+.85*Math.exp(-((h-18)**2)/3)+.15*(1+Math.sin(t/Q));
+  const kw=day===m+2&&h===18.25?8:(day+m)%5===0&&h===19.5?4.5+(m%5)*.54:base;
+  points.push([t,Math.round(kw*1000)/1000])
+ }
+ return {months:group(points),count:points.length,ambiguous:0,missing:0};
+}
+function template(data){return 'Intervallbeginn;Netzbezug (kWh)\r\n'+data.months.flatMap(o=>o.rows.map(([s,p,t])=>s+'+0'+offset(t)+':00;'+String(+(p/4).toFixed(7)).replace('.',','))).join('\r\n')}
+return {load,table,model,cost,demo,template,parseDate,range,local,offset};
+})();
+if(typeof module!=='undefined')module.exports=PG;
+</script><script>'use strict';
+const $=id=>document.getElementById(id),put=(id,val)=>$(id).textContent=val;
+const eur=x=>x.toLocaleString('de-AT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',num=(x,n=2)=>x.toLocaleString('de-AT',{maximumFractionDigits:n}),months='Jän Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez'.split(' '),label=k=>months[+k.slice(5)-1]+' '+k.slice(0,4);
+let data=PG.demo(),demo=true,calc,cfg,raw='',tab=null,rev=0;
+function download(file,str){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',str],{type:'text/csv;charset=utf-8'})),el=document.createElement('a');el.download=file;el.href=url;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function error(msg=''){put('err',msg);$('err').hidden=!msg}
+function resetMap(){rev++;raw='';tab=null;$('mapping').hidden=true;$('file').value='';$('preview').textContent='';for(const k of ['date','time','value'])$(k).replaceChildren();error()}
+function preview(){
+ if(!tab)return;
+ const r=tab.rows[0].r;
+ put('preview','Erste Zeile · '+r[$('date').value]+' '+(r[$('time').value]||'')+' → '+(r[$('value').value]||'–')+' '+$('unit').value)
+}
+function parse(){
+ tab=null;error();$('mapping').hidden=false;$('apply').disabled=true;
+ try{
+ tab=PG.table(raw,$('sep').value==='tab'?'\t':$('sep').value);
+ for(const id of ['date','time','value']){
+ const select=$(id);select.replaceChildren();
+ if(id!=='date')select.add(new Option(id==='time'?'Im Zeitstempel enthalten':'Bitte wählen',-1));
+ tab.head.forEach((s,j)=>select.add(new Option((j+1)+' · '+s.slice(0,70),j)));select.value=tab[id]
+ }
+ $('unit').value=tab.unit;$('pos').value=Number(tab.end);put('sourceInfo',num(tab.rows.length)+' Datenzeilen erkannt. Prüfe bitte die Zuordnung vor dem Start.');preview();$('apply').disabled=false
+ }catch(e){put('sourceInfo','Trennzeichen prüfen oder Datei wechseln.');error(e.message)}
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;resetMap();const key=rev;
+ try{if(file.size>20*1024*1024)throw Error('Bitte maximal 20 MB importieren.');
+ const bytes=await file.arrayBuffer();if(rev!==key)return;
+ raw=new TextDecoder('utf-8').decode(bytes);if(raw.includes('\ufffd'))raw=new TextDecoder('windows-1252').decode(bytes);
+ $('sep').value='';parse()
+ }catch(e){error(e.message)}
+};
+$('sep').onchange=parse;for(let id of ['date','time','value','unit'])$(id).onchange=preview;
+$('cancel').onclick=resetMap;
+$('apply').onclick=()=>{
+ try{data=PG.load(tab,{date:+$('date').value,time:+$('time').value,value:+$('value').value,unit:$('unit').value,end:$('pos').value==='1'});
+ demo=false;resetMap();refresh(true)}catch(e){error(e.message)}
+};
+$('sample').onclick=()=>download('PeakGuard-Beispiel-2025.csv',PG.template(PG.demo()));
+$('reset').onclick=()=>{resetMap();demo=true;data=PG.demo();for(const [k,v] of Object.entries({goal:4,flex:4,low:'2,46',high:'3,69'}))$(k).value=v;refresh(true)};
+function choose(){
+ const [name,price,rent]=[['Budget',599,29.9],['Premium mit vorhandenem HA OS',649,34.9],['Premium Komplett mit Green',999,49.9]][+$('choice').value];
+ const y=calc.year;
+ put('offer','PeakGuard '+name+' · Kauf '+eur(price)+' oder Mietmodell '+eur(rent)+' monatlich.');
+ put('pay',y===null?'Für die Amortisation fehlen zwölf vollständige Monate am Ende der Reihe.':y<.005?'Kein messbarer Kostenvorteil in diesem Szenario.':('Für die letzten zwölf Monate ergeben sich '+eur(y)+' Potenzial. Der Kauf würde sich bei gleichbleibendem Vorteil nach etwa '+num(price/y,1)+' Jahren rechnen. '+(y<rent*12?'Die Jahresmiete von '+eur(rent*12)+' ist höher als die modellierte Ersparnis.':'Die Jahresmiete beträgt '+eur(rent*12)+'.')))
+}
+function detail(){
+ const i=+$('month').value,m=calc.list[i];
+ [...$('plot').children].forEach((el,j)=>{el.classList.toggle('sel',i===j);el.setAttribute('aria-pressed',String(i===j))});
+ const day=m.when?.slice(0,10),series=m.rows.filter(r=>r[0].slice(0,10)===day);
+ put('selected',label(m.key)+' · '+(m.ok?num(m.peak)+' → '+num(m.after)+' kW · '+eur(m.diff):'unvollständig'));
+ $('day').hidden=!series.length;
+ if(!series.length)return;
+ const [start]=PG.parseDate(day+' 00:00'),d=new Date(Date.parse(day+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+ const n=(PG.parseDate(d+' 00:00')[0]-start)/900000;
+ put('daylabel','Höchster erfasster Wert am '+day.split('-').reverse().join('.')+' um '+m.when.slice(11)+' Uhr · '+num(m.peak)+' kW. Gestrichelt ist dein Ziel.');
+ const scale=99/Math.max(cfg.goal,m.peak,1),y=109-cfg.goal*scale;
+ $('profile').innerHTML=series.map(([,p,t])=>'<rect x="'+(t-start)/900000*720/n+'" y="'+(109-scale*p)+'" width="'+(720/n-1)+'" height="'+scale*p+'" rx="1.5" fill="'+(p>cfg.goal?'#c96621':'#158276')+'"/>').join('')+'<path d="M0 '+y+'H720" stroke="#283e43" stroke-dasharray="6 4" stroke-width="1.5"/>';
+}
+function refresh(newdata=false){
+ try{
+ const get=k=>{const t=$(k).value.trim().replace(',','.');return /^[0-9]+(?:[.][0-9]{1,6})?$/.test(t)?Number(t):NaN};
+ cfg={goal:get('goal'),flex:get('flex'),low:get('low'),high:get('high')};calc=PG.model(data,cfg)
+ }catch(e){$('modelError').hidden=false;put('modelError','Bitte zwei gültige Preise von 0 bis 100 € eingeben.');$('more').hidden=true;$('result').parentElement.hidden=true;return}
+ $('modelError').hidden=true;$('more').hidden=false;$('result').parentElement.hidden=false;
+ const s=calc,src=demo?'Beispieldaten':'Eigene CSV',period=label(s.list[0].key)+' – '+label(s.list.at(-1).key);
+ put('mode',src);put('g',num(cfg.goal)+' kW');put('f',num(cfg.flex)+' kW');
+ put('scope',src+' · '+s.n+' volle Monate');put('saved',s.n?eur(s.diff):'Keine Summe');put('subtitle',s.n?'Mögliches Sparpotenzial im Zeitraum':'Kein vollständiger Monat');
+ put('range',period+' · Modellrechnung');put('before',s.n?eur(s.before):'–');put('next',s.n?eur(s.next):'–');
+ const missing=s.list.length-s.n;
+ put('coverage',src+' · '+num(data.count)+' gültige Werte · '+period+'. '+(missing?missing+' unvollständige Monate ohne Preisberechnung. ':'Alle Monate vollständig. ')+(data.ambiguous?'Herbststunde ohne UTC-Versatz nach Reihenfolge zugeordnet. Vollständigkeit prüfen. ':'')+(data.missing?data.missing+' leere Werte.':''));
+ put('modeltext','Ziel '+num(cfg.goal)+' kW, maximal '+num(cfg.flex)+' kW verschiebbar. '+num(s.hits)+' Viertelstunden über Ziel. Für das Szenario wären in den vollständigen Monaten insgesamt '+num(s.moved)+' kWh zu verschieben. Annahmen netto pro kW und Monat bis und über 10 kW jeweils '+eur(cfg.low)+' und '+eur(cfg.high)+'.');
+ const old=$('month').value; $('month').replaceChildren();$('plot').replaceChildren();$('lines').replaceChildren();
+ const max=Math.max(...s.list.map(m=>m.peak),1);
+ for(const [i,m] of s.list.entries()){
+  $('month').add(new Option(label(m.key),i));const btn=document.createElement('button');btn.className=m.ok?'':'partial';
+  btn.title=label(m.key)+' · '+(m.ok?eur(m.diff):'Unvollständig');btn.setAttribute('aria-label',btn.title);
+  btn.innerHTML='<span>'+(m.when?num(m.peak,1):'–')+'</span><span class="pair"><i style="height:'+100*m.peak/max+'%"></i>'+(m.ok?'<i style="height:'+100*m.after/max+'%"></i>':'')+'</span><span>'+label(m.key).slice(0,3)+'</span>';
+  btn.onclick=()=>{$('month').value=i;detail()};$('plot').append(btn);
+  const tr=$('lines').insertRow();for(let x of [label(m.key),num(m.rows.length)+' / '+num(m.expected),m.when?num(m.energy):'–',m.when?num(m.peak):'–',m.ok?num(m.after):'–',m.hits,m.ok?num(m.moved):'–',m.ok?eur(m.diff):'Lücke'])tr.insertCell().textContent=x;
+  if(m.ok)tr.lastChild.className='money'
+ }
+ $('month').value=newdata||!old?s.list.length-1:old;detail();choose();if(newdata)$('plot').scrollLeft=$('plot').scrollWidth
+}
+$('save').onclick=()=>{
+ const val=x=>x===null?'':String(+x.toFixed(5)).replace('.',',');
+ const rows=calc.list.map(m=>[demo?'Beispiel':'Import',m.key,m.rows.length,m.expected,m.energy,m.when?m.peak:null,m.when||'',m.ok?m.after:null,m.hits,m.ok?m.moved:null,m.diff===null?null:Math.round(m.diff*100)/100,cfg.goal,cfg.flex,cfg.low,cfg.high].map(x=>typeof x==='string'?x:val(x)).join(';'));
+ download('PeakGuard-Monatsbericht.csv',['Quelle;Monat;Werte;Soll;kWh;Spitze_kW;Beginn_Wien;Szenario_kW;Ueber_Ziel;Verschoben_kWh;Potenzial_brutto_EUR;Ziel_kW;Flex_kW;Bis_10_netto;Ueber_10_netto',...rows].join('\r\n'))
+};
+$('month').onchange=detail;$('choice').onchange=choose;$('print').onclick=()=>window.print();
+for(let k of ['goal','flex','low','high'])$(k).oninput=()=>refresh();
+refresh(true);
+</script>
+</body></html>
