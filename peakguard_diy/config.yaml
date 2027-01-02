@@ -1,5 +1,5 @@
 name: PeakGuard DIY
-version: "0.4.0"
+version: "0.4.2"
 slug: peakguard_diy
 description: Lokale Viertelstundenprognose mit Shelly oder HA-Leistungssensor, Sprachausgabe und Push
 arch: [amd64, aarch64]

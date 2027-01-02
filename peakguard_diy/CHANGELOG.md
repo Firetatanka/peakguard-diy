@@ -1,3 +1,7 @@
+# 0.4.2
+
+- Das Smartes-Wohnen-Logo öffnet die Firmenhomepage. Unter dem Jahresvergleich führt ein Link zu Tipps für niedrigere Energiekosten.
+
 # 0.4.0
 
 - Persönlicher Zielvorschlag anhand von bis zu 30 Tagen. Übernahme nur durch Speichern.
